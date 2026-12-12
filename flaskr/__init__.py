@@ -4,20 +4,23 @@ from flask import Flask, jsonify, render_template
 from .routes import disease_bp
 
 def create_app():
+    """Create the Flask application and register its routes."""
     app = Flask(__name__, instance_relative_config=True)
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 
-    #to check whether the hosted flask application is working or not.
+    # Check whether the hosted Flask application is responding.
     @app.route('/health')
     def health():
+        """Return a simple application health status."""
         return jsonify({"status": "ok", "service": "medCheck"})
     
-    #landing page
+    # Landing page.
     @app.route('/')
     def home():
+        """Render the home page."""
         return render_template('index.html')
 
-    #register the blueprint
+    # Register disease pages and prediction routes.
     app.register_blueprint(disease_bp, url_prefix='/disease')
     
     return app
