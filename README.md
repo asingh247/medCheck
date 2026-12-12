@@ -47,7 +47,7 @@ pip install -r requirements.txt
 3. Run the app:
 
 ```bash
-python app.py
+flask --app flaskr run
 ```
 
 4. Open the app in the browser at `http://localhost:5000`.

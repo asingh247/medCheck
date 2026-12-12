@@ -33,41 +33,48 @@ MEDCHECK_DISEASE_DICT = {
         "page": "alzheimer.html",
         "model_path": ModelPaths.ALZHEIMER_MODEL,
         "scaler_path": ScalerPaths.ALZHEIMER_SCALER,
+        "model_type":"ML"
     },
     DiseaseIdentifiers.BRAIN_TUMOR: {
         "display_name": "Brain Tumour",
         "page": "brainTumour.html",
         "model_path": ModelPaths.BRAIN_TUMOR_MODEL,
         "scaler_path": None,
+        "model_type":"CNN"
     },
     DiseaseIdentifiers.BREAST_CANCER: {
         "display_name": "Breast Cancer",
         "page": "breastCancer.html",
         "model_path": ModelPaths.BREAST_CANCER_MODEL,
         "scaler_path": ScalerPaths.BREAST_CANCER_SCALER,
+        "model_type": "ML"
     },
     DiseaseIdentifiers.COVID: {
         "display_name": "COVID-19",
         "page": "covid.html",
         "model_path": ModelPaths.COVID_MODEL,
         "scaler_path": None,
+        "model_type":"CNN"
     },
     DiseaseIdentifiers.DIABETES: {
         "display_name": "Diabetes",
         "page": "diabetes.html",
         "model_path": ModelPaths.DIABETES_MODEL,
         "scaler_path": ScalerPaths.DIABETES_SCALER,
+        "model_type": "ML"
     },
     DiseaseIdentifiers.HEART_DISEASE: {
         "display_name": "Heart Disease",
         "page": "heartDisease.html",
         "model_path": ModelPaths.HEART_DISEASES,
         "scaler_path": ScalerPaths.HEART_DISEASE_SCALER,
+        "model_type": "ML"
     },
     DiseaseIdentifiers.PNEUMONIA: {
         "display_name": "Pneumonia",
         "page": "pneumonia.html",
         "model_path": ModelPaths.PNEUMONIA_MODEL,
         "scaler_path": None,
+        "model_type": "CNN"
     },
 }
