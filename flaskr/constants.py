@@ -1,7 +1,7 @@
-
+import os
 #constants for the names of the diseases and the models path as well.
-
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 class DiseaseIdentifiers:
     ALZHEIMER = "alzheimer"
@@ -13,19 +13,19 @@ class DiseaseIdentifiers:
     PNEUMONIA = "pneumonia"
 
 class ModelPaths:
-    ALZHEIMER_MODEL = "flaskr/static/models/AlzheimerRfc.pkl"
-    BRAIN_TUMOR_MODEL = "flaskr/static/models/BrainTumorDetection.h5"
-    BREAST_CANCER_MODEL = "flaskr/static/models/breastCancerRfc.pkl"
-    COVID_MODEL = "flaskr/static/models/CovidDetection.h5"
-    DIABETES_MODEL = "flaskr/static/models/DiabetesClf.pkl"
-    HEART_DISEASES = "flaskr/static/models/HeartDiseaseSVM.pkl"
-    PNEUMONIA_MODEL = "flaskr/static/models/PneumoniaDetection.h5"
+    ALZHEIMER_MODEL = os.path.join(BASE_DIR, "static", "models", "AlzheimerRfc.pkl")
+    BRAIN_TUMOR_MODEL = os.path.join(BASE_DIR, "static", "models", "BrainTumorDetection.h5")
+    BREAST_CANCER_MODEL = os.path.join(BASE_DIR, "static", "models", "breastCancerRfc.pkl")
+    COVID_MODEL = os.path.join(BASE_DIR, "static", "models", "CovidDetection.h5")
+    DIABETES_MODEL = os.path.join(BASE_DIR, "static", "models", "DiabetesClf.pkl")
+    HEART_DISEASES = os.path.join(BASE_DIR, "static", "models", "HeartDiseaseSVM.pkl")
+    PNEUMONIA_MODEL = os.path.join(BASE_DIR, "static", "models", "PneumoniaDetection.h5")
 
 class ScalerPaths:
-    ALZHEIMER_SCALER = "flaskr/static/scalers/alzheimerScaler.sav"
-    BREAST_CANCER_SCALER = "flaskr/static/scalers/breastCancerScaler.sav"
-    DIABETES_SCALER = "flaskr/static/scalers/diabetesScaler.sav"
-    HEART_DISEASE_SCALER = "flaskr/static/scalers/heartDiseaseScaler.sav"
+    ALZHEIMER_SCALER = os.path.join(BASE_DIR, "static", "scalers", "alzheimerScaler.sav")
+    BREAST_CANCER_SCALER = os.path.join(BASE_DIR, "static", "scalers", "breastCancerScaler.sav")
+    DIABETES_SCALER = os.path.join(BASE_DIR, "static", "scalers", "diabetesScaler.sav")
+    HEART_DISEASE_SCALER = os.path.join(BASE_DIR, "static", "scalers", "heartDiseaseScaler.sav")
 
 MEDCHECK_DISEASE_DICT = {
     DiseaseIdentifiers.ALZHEIMER: {
