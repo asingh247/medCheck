@@ -10,7 +10,7 @@ class DiseaseIdentifiers:
     COVID = "covid"
     DIABETES = "diabetes"
     HEART_DISEASE = "heart_disease"
-    PNEUMONIA = 'pneumonia'
+    PNEUMONIA = "pneumonia"
 
 class ModelPaths:
     ALZHEIMER_MODEL = "flaskr/static/models/AlzheimerRfc.pkl"
@@ -27,12 +27,47 @@ class ScalerPaths:
     DIABETES_SCALER = "flaskr/static/scalers/diabetesScaler.sav"
     HEART_DISEASE_SCALER = "flaskr/static/scalers/heartDiseaseScaler.sav"
 
-DISEASE_PAGES = {
-    DiseaseIdentifiers.ALZHEIMER: "alzheimer.html",
-    DiseaseIdentifiers.BRAIN_TUMOR: "brainTumour.html",
-    DiseaseIdentifiers.BREAST_CANCER: "breastCancer.html",
-    DiseaseIdentifiers.COVID: "covid.html",
-    DiseaseIdentifiers.DIABETES: "diabetes.html",
-    DiseaseIdentifiers.HEART_DISEASE: "heartDisease.html",
-    DiseaseIdentifiers.PNEUMONIA: "pneumonia.html",
+MEDCHECK_DISEASE_DICT = {
+    DiseaseIdentifiers.ALZHEIMER: {
+        "display_name": "Alzheimer's disease",
+        "page": "alzheimer.html",
+        "model_path": ModelPaths.ALZHEIMER_MODEL,
+        "scaler_path": ScalerPaths.ALZHEIMER_SCALER,
+    },
+    DiseaseIdentifiers.BRAIN_TUMOR: {
+        "display_name": "Brain Tumour",
+        "page": "brainTumour.html",
+        "model_path": ModelPaths.BRAIN_TUMOR_MODEL,
+        "scaler_path": None,
+    },
+    DiseaseIdentifiers.BREAST_CANCER: {
+        "display_name": "Breast Cancer",
+        "page": "breastCancer.html",
+        "model_path": ModelPaths.BREAST_CANCER_MODEL,
+        "scaler_path": ScalerPaths.BREAST_CANCER_SCALER,
+    },
+    DiseaseIdentifiers.COVID: {
+        "display_name": "COVID-19",
+        "page": "covid.html",
+        "model_path": ModelPaths.COVID_MODEL,
+        "scaler_path": None,
+    },
+    DiseaseIdentifiers.DIABETES: {
+        "display_name": "Diabetes",
+        "page": "diabetes.html",
+        "model_path": ModelPaths.DIABETES_MODEL,
+        "scaler_path": ScalerPaths.DIABETES_SCALER,
+    },
+    DiseaseIdentifiers.HEART_DISEASE: {
+        "display_name": "Heart Disease",
+        "page": "heartDisease.html",
+        "model_path": ModelPaths.HEART_DISEASES,
+        "scaler_path": ScalerPaths.HEART_DISEASE_SCALER,
+    },
+    DiseaseIdentifiers.PNEUMONIA: {
+        "display_name": "Pneumonia",
+        "page": "pneumonia.html",
+        "model_path": ModelPaths.PNEUMONIA_MODEL,
+        "scaler_path": None,
+    },
 }
