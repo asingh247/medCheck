@@ -5,7 +5,7 @@
 		<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
 		<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
 		<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
-		<title>Diabetes Model Demo</title>
+		<title>Pneumonia Model Demo</title>
 	</head>
 	<body style="border: blueviolet;"
 	style="background-color: aqua;"> 
@@ -25,55 +25,32 @@
 		<div class="container">
 			<br>
 			<!--Form-->
-			<form action = "{{url_for('predict',checkup='diabetes')}}" method ="POST" >
+			<form action = "{{url_for('disease.predict',checkup='pneumonia')}}" method ="POST" enctype="multipart/form-data" >
 				<fieldset>
-				<legend >Diabetes Model Demo</legend><br>
+				<legend >Pneumonia Model Demo</legend><br>
 				  <div class="card card-body">
-					  <div class="form-group  col-sm">
-						<div class="col-sm">
-							<label for="pregnancies">Pregnancies</label>
-							<input type="number" class="form-control" id="pregnancies" name="pregnancies" required>
-						</div>
-						<div class="form-group  col-sm">
-							<div class="col-sm">
-								<label for="glucose">Glucose</label>
-								<input type="number" class="form-control" id="glucose" name="glucose" required>
-							</div>
-					  </div>
+					<div>
+						<form id="upload-file" method="post" enctype="multipart/form-data">
+							<label for="imageUpload" class="upload-label">
+								Upload File
+							</label>
+							<input type="file" name="file" id="imageUpload" accept=".png, .jpg, .jpeg">	
+						</form>
 						
-						  <div class="col-sm">
-							  <label for="Age">Age</label>
-							  <input type="number" class="form-control" id="Age" name="Age" required>
-						  </div>
-						  <div class="col-sm">
-							<label for="trestbps">Resting Blood Pressure in mm Hg</label>
-							<input type="number" class="form-control" id="trestbps" name="trestbps"  required>
-						  </div>
-						  <div class="col-sm">
-							<label for="skinThickness">Skin Thickness</label>
-							<input type="number" class="form-control" id="skinThickness" name="skinThickness" required>
-						  </div>
-						  <div class="col-sm">
-							<label for="insulin">Insulin</label>
-							<input type="number" class="form-control" id="insulin" name="insulin"  required>
-						</div>
-						<div class="col-sm">
-							<label for="BMI">BMI</label>
-							<input type="number" class="form-control" id="BMI" name="BMI" required>
-						</div>
-						<div class="col-sm">
-							<label for="diabetesPedigreeFunction">Diabetes Pedigree Function</label>
-							<input type="number" class="form-control" id="diabetesPedigreeFunction" name="diabetesPedigreeFunction" required>
-						</div>
+						<div class="loader" style="display:none;"></div>
+					
+						<h3 id="result">
+							<span> </span>
+						</h3>
+					
+					</div>
 					  </div>
-					  
-					  <br>
+					   <br>
 					  <div class="form-group">
 						<input class="btn btn-primary" type="submit" value="Run model" style="border: aqua;" style="background-color: crimson;">
 					  </div>
 					  
 					  <!--Prediction Result-->
-					  <br>
 					  <div id ="result">
 							<strong style="color:red">{{result}}</strong>
 					 </div>
@@ -85,4 +62,3 @@
 		
 	</body>
 </html>
-

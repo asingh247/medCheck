@@ -39,13 +39,13 @@
                       Tests
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarScrollingDropdown">
-                      <li><a class="dropdown-item" href="{{url_for('alzheimer')}}">Alzheimer's disease</a></li>
-                      <li><a class="dropdown-item" href="{{url_for('brainTumour')}}">Brain Tumour</a></li>
-                      <li><a class="dropdown-item" href="{{url_for('breastCancer')}}">Breast Cancer</a></li>
-                      <li><a class="dropdown-item" href="{{url_for('covid')}}">COVID-19</a></li>
-                      <li><a class="dropdown-item" href="{{url_for('diabetes')}}">Diabetes</a></li>
-                      <li><a class="dropdown-item" href="{{url_for('heartDisease')}}">Heart Disease</a></li>
-                      <li><a class="dropdown-item" href="{{url_for('pneumonia')}}">Pneumonia</a></li>
+                      <li><a class="dropdown-item" href="{{url_for('disease.disease_page', disease_name='alzheimer')}}">Alzheimer's disease</a></li>
+                      <li><a class="dropdown-item" href="{{url_for('disease.disease_page', disease_name='brain_tumour')}}">Brain Tumour</a></li>
+                      <li><a class="dropdown-item" href="{{url_for('disease.disease_page', disease_name='breast_cancer')}}">Breast Cancer</a></li>
+                      <li><a class="dropdown-item" href="{{url_for('disease.disease_page', disease_name='covid')}}">COVID-19</a></li>
+                      <li><a class="dropdown-item" href="{{url_for('disease.disease_page', disease_name='diabetes')}}">Diabetes</a></li>
+                      <li><a class="dropdown-item" href="{{url_for('disease.disease_page', disease_name='heart_disease')}}">Heart Disease</a></li>
+                      <li><a class="dropdown-item" href="{{url_for('disease.disease_page', disease_name='pneumonia')}}">Pneumonia</a></li>
                     </ul>
                   </li>
                 </ul>
@@ -70,21 +70,21 @@ style="font-variant: petite-caps;margin-bottom:0px">
           <div class="row py-3">
               <div class="col md-3">
                   <h3 class='text-center py-3 headstyle' style="font-size: 18px;"><b>COVID-19</b></h3>
-                  <a href="{{url_for('covid')}}"><img src="../static/Images/icons/covid.jpg" class="img-fluid mx-auto d-block"></a>
+                  <a href="{{url_for('disease.disease_page', disease_name='covid')}}"><img src="../static/Images/icons/covid.jpg" class="img-fluid mx-auto d-block"></a>
               </div>
               <div class="col md-3">
                   <h3 class='text-center py-3 headstyle' style="font-size: 18px;"><b>Brain Tumour</b></h3>
-                  <a href="./brainTumour"><img src="../static/Images/icons/braintumor.png"
+                  <a href="{{url_for('disease.disease_page', disease_name='brain_tumour')}}"><img src="../static/Images/icons/braintumor.png"
                           class="img-fluid mx-auto d-block"></a>
               </div>
               <div class="col md-3">
                   <h3 class='text-center py-3 headstyle' style="font-size: 18px;"><b>Breast Cancer</b></h3>
-                  <a href="./breastCancer"><img src="../static/Images/icons/breastcancer.jpg"
+                  <a href="{{url_for('disease.disease_page', disease_name='breast_cancer')}}"><img src="../static/Images/icons/breastcancer.jpg"
                           class="img-fluid mx-auto d-block"></a>
               </div>
               <div class="col md-3">
                   <h3 class='text-center py-3 headstyle' style="font-size: 18px;"><b>Alzheimer's disease</b></h3>
-                  <a href="./alzheimer"><img src="../static/Images/icons/alzheimer.jpg"
+                  <a href="{{url_for('disease.disease_page', disease_name='alzheimer')}}"><img src="../static/Images/icons/alzheimer.jpg"
                           class="img-fluid mx-auto d-block"></a>
               </div>
           </div>
@@ -94,16 +94,16 @@ style="font-variant: petite-caps;margin-bottom:0px">
           <div class="row py-3">
               <div class="col md-3">
                   <h3 class='text-center py-3 headstyle' style="font-size: 18px;"><b>Diabetes</b></h3>
-                  <a href="./diabetes"><img src="../static/Images/icons/diabetes.png" class="img-fluid mx-auto d-block"></a>
+                  <a href="{{url_for('disease.disease_page', disease_name='diabetes')}}"><img src="../static/Images/icons/diabetes.png" class="img-fluid mx-auto d-block"></a>
               </div>
               <div class="col md-3">
                   <h3 class='text-center py-3 headstyle' style="font-size: 18px;"><b>Pneumonia</b></h3>
-                  <a href="./pneumonia"><img src="../static/Images/icons/pneumonia.png"
+                  <a href="{{url_for('disease.disease_page', disease_name='pneumonia')}}"><img src="../static/Images/icons/pneumonia.png"
                           class="img-fluid mx-auto d-block"></a>
               </div>
               <div class="col md-3">
                   <h3 class='text-center py-3 headstyle' style="font-size: 18px;"><b>Heart Disease</b></h3>
-                  <a href="./heartDisease"><img src="../static/Images/icons/heartdisease.jpg"
+                  <a href="{{url_for('disease.disease_page', disease_name='heart_disease')}}"><img src="../static/Images/icons/heartdisease.jpg"
                           class="img-fluid mx-auto d-block"></a>
               </div>
               <div class="col md-3">

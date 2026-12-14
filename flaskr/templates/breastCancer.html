@@ -25,7 +25,7 @@
 		<div class="container">
 			<br>
 			<!--Form-->
-			<form action = "{{url_for('predict',checkup='breast_cancer')}}" method ="POST" >
+			<form action = "{{url_for('disease.predict',checkup='breast_cancer')}}" method ="POST" >
 				<fieldset>
 				<legend >Breast Cancer Model Demo</legend><br>
 				  <div class="card card-body">
@@ -121,7 +121,7 @@
 						  </div>
 						  <div class="col-sm">
 							<label for="fractalDimensionMean">Fractal Dimension</label>
-							<input  type="number" class="form-control" id="fractalDimensionMean" name = "fractalDimensionMean" required>
+							<input  type="number" class="form-control" id="fractalDimension" name = "fractalDimension" required>
 						  </div>
 						  <div class="col-sm">
 							<label for="radiusWorst">Radius Worst</label>
