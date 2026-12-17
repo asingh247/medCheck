@@ -56,7 +56,7 @@ The model and scaler files must be present in `flaskr/static/models/` and
 
 Run these commands from the repository root.
 
-1. Create and activate a virtual environment using Python 3.11 or newer.
+1. Create and activate a virtual environment using Python 3.11.x
 
    On Windows:
 
