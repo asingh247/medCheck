@@ -1,63 +1,99 @@
-﻿# MedCheck
+# MedCheck
 
-MedCheck is an AI-powered healthcare screening web app that helps users assess risk for several diseases using machine learning models and medical image analysis.
+MedCheck is an educational Flask application demonstrating machine-learning
+screening examples for tabular health data and medical images. It is not a
+medical diagnostic tool; users should consult a qualified healthcare
+professional about health concerns.
 
-## Overview
+## Supported screening examples
 
-This project demonstrates a full-stack healthcare prediction workflow: the frontend is built with HTML templates, the backend uses Flask, and ML models are loaded to detect patterns from tabular health metrics and medical images.
-
-## Diseases covered
-
-- Heart Disease
+- Alzheimer's disease
+- Brain tumour
+- Breast cancer
+- COVID-19
 - Diabetes
-- Breast Cancer
-- Alzheimer
+- Heart disease
 - Pneumonia
-- Brain Tumour
-- Covid-19
 
-## Tech stack
+## Technology
 
-- Python
+- Python 3.11+
 - Flask
-- NumPy
-- scikit-learn
+- NumPy and scikit-learn
 - TensorFlow / Keras
 - Pillow
-- HTML / CSS
+- HTML templates
 
-## Project structure
+## Project layout
 
-- `app.py` — Flask application and prediction routes
-- `constants.py` — disease identifiers and model configuration
-- `static/models/` — trained model files
-- `static/scalers/` — preprocessing scalers
-- `templates/` — HTML templates for each disease page
-- `uploads/` — uploaded medical images
+```text
+.
+├── flaskr/
+│   ├── __init__.py          # Flask application factory and app-level routes
+│   ├── constants.py         # Disease metadata and model/scaler paths
+│   ├── controller.py        # Prediction and model helper functions
+│   ├── routes.py            # Disease pages and prediction endpoints
+│   ├── utils.py             # Upload and input helpers
+│   ├── requirements.in      # Direct dependencies
+│   ├── requirements.txt     # Compiled dependency versions
+│   ├── static/
+│   │   ├── images/
+│   │   ├── models/          # Trained model artifacts
+│   │   └── scalers/         # Fitted preprocessing scalers
+│   ├── templates/           # Jinja/HTML pages
+│   └── uploads/             # Uploaded images, created as needed
+├── tests/                   # Location for automated tests
+├── dockerfile
+├── compose.yaml
+└── README.md
+```
+
+The model and scaler files must be present in `flaskr/static/models/` and
+`flaskr/static/scalers/` using the filenames configured in
+`flaskr/constants.py`. The image upload directory is created when needed.
 
 ## Local setup
 
-1. Create and activate a virtual environment. (python --version 3.9.25)
-2. Install dependencies:
+Run these commands from the repository root.
 
-```bash
-pip install -r requirements.txt
-```
+1. Create and activate a virtual environment using Python 3.11 or newer.
 
-3. Run the app:
+   On Windows:
 
-```bash
-flask --app flaskr run
-```
+   ```powershell
+   py -3.11 -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
 
-4. Open the app in the browser at `http://localhost:5000`.
+   On macOS or Linux:
+
+   ```bash
+   python3.11 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+2. Install the pinned dependencies:
+
+   ```bash
+   python -m pip install -r flaskr/requirements.txt
+   ```
+
+3. Start the development server:
+
+   ```bash
+   python -m flask --app flaskr run
+   ```
+
+4. Open <http://127.0.0.1:5000/>.
+
+The application also exposes a health endpoint at `/health`. Disease pages are
+available under `/disease/<disease_name>`, and their forms submit predictions
+under `/disease/predict/<disease_name>`.
 
 ## Notes
 
-- This project is designed for educational and portfolio use.
-- For production deployment, use environment variables, secure file handling, and model validation checks.
-- The app is best suited for local environment setup or a lightweight deployment workflow.
-
-## Portfolio positioning
-
-MedCheck shows practical experience across machine learning, healthcare AI, web development, and model deployment. It is a strong example of a full-stack AI project that connects real-world domain data with a user-facing interface.
+- The project is for educational and portfolio use, not clinical decision-making.
+- Uploaded images are stored locally under `flaskr/uploads/`; avoid using
+  identifiable or sensitive patient data.
+- The Docker files are present in the repository, but container deployment
+  instructions are not yet provided.
