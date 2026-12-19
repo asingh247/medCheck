@@ -4,6 +4,8 @@ ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
 #getting the base directory, where the flaskr folder will be placed.
 BASE_DIR = Path(__file__).resolve().parent.parent
 ARTIFACTS_DIR = Path.joinpath(BASE_DIR, "artifacts")
+MODELS_DIR = ARTIFACTS_DIR / "models"
+SCALER_DIR = ARTIFACTS_DIR / "scalers"
 
 class DiseaseIdentifiers:
     ALZHEIMER = "alzheimer"
@@ -15,19 +17,19 @@ class DiseaseIdentifiers:
     PNEUMONIA = "pneumonia"
 
 class ModelPaths:
-    ALZHEIMER_MODEL = Path.joinpath(ARTIFACTS_DIR, "models", "AlzheimerRfc.pkl")
-    BRAIN_TUMOR_MODEL = Path.joinpath(ARTIFACTS_DIR, "models", "BrainTumorDetection.h5")
-    BREAST_CANCER_MODEL = Path.joinpath(ARTIFACTS_DIR, "models", "breastCancerRfc.pkl")
-    COVID_MODEL = Path.joinpath(ARTIFACTS_DIR, "models", "CovidDetection.h5")
-    DIABETES_MODEL = Path.joinpath(ARTIFACTS_DIR, "models", "DiabetesClf.pkl")
-    HEART_DISEASES = Path.joinpath(ARTIFACTS_DIR, "models", "HeartDiseaseSVM.pkl")
-    PNEUMONIA_MODEL = Path.joinpath(ARTIFACTS_DIR, "models", "PneumoniaDetection.h5")
+    ALZHEIMER_MODEL = Path.joinpath(MODELS_DIR, "AlzheimerRfc.pkl")
+    BRAIN_TUMOR_MODEL = Path.joinpath(MODELS_DIR, "BrainTumorDetection.h5")
+    BREAST_CANCER_MODEL = Path.joinpath(MODELS_DIR, "breastCancerRfc.pkl")
+    COVID_MODEL = Path.joinpath(MODELS_DIR, "CovidDetection.h5")
+    DIABETES_MODEL = Path.joinpath(MODELS_DIR, "DiabetesClf.pkl")
+    HEART_DISEASES = Path.joinpath(MODELS_DIR, "HeartDiseaseSVM.pkl")
+    PNEUMONIA_MODEL = Path.joinpath(MODELS_DIR, "PneumoniaDetection.h5")
 
 class ScalerPaths:
-    ALZHEIMER_SCALER = Path.joinpath(ARTIFACTS_DIR, "scalers", "alzheimerScaler.sav")
-    BREAST_CANCER_SCALER = Path.joinpath(ARTIFACTS_DIR, "scalers", "breastCancerScaler.sav")
-    DIABETES_SCALER = Path.joinpath(ARTIFACTS_DIR, "scalers", "diabetesScaler.sav")
-    HEART_DISEASE_SCALER = Path.joinpath(ARTIFACTS_DIR, "scalers", "heartDiseaseScaler.sav")
+    ALZHEIMER_SCALER = Path.joinpath(SCALER_DIR, "alzheimerScaler.sav")
+    BREAST_CANCER_SCALER = Path.joinpath(SCALER_DIR, "breastCancerScaler.sav")
+    DIABETES_SCALER = Path.joinpath(SCALER_DIR, "diabetesScaler.sav")
+    HEART_DISEASE_SCALER = Path.joinpath(SCALER_DIR, "heartDiseaseScaler.sav")
 
 MEDCHECK_DISEASE_DICT = {
     DiseaseIdentifiers.ALZHEIMER: {

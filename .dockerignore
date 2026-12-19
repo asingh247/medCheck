@@ -5,6 +5,4 @@ venv/
 **/__pycache__/
 *.pyc
 .env
-flaskr/static/models/
-flaskr/static/scalers/
-flaskr/uploads/
+artifacts/
