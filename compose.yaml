@@ -1,0 +1,9 @@
+services:
+  web:
+    image: medcheck:v1
+    volumes:
+      - type: bind
+        source: ./flaskr
+        target: ./app/flaskr
+    ports:
+      -"127.0.0.1.5000:5000"
