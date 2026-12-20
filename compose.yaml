@@ -1,9 +1,12 @@
 services:
-  web:
+  backend:
     image: medcheck:v1
+    build:
+      context: flaskr
+      dockerfile: dockerfile
     volumes:
       - type: bind
         source: ./flaskr
-        target: ./app/flaskr
+        target: /app/flaskr
     ports:
-      -"127.0.0.1.5000:5000"
+      - "127.0.0.1:5000:5000"
