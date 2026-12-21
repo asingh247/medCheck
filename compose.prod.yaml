@@ -1,18 +1,19 @@
 services:
-  backend:
+  backend-prod:
     image: medcheck:v1
     build:
       context: .
       dockerfile: dockerfile
-    volumes:
-      -type: copy
-      source: ./artifacts
-      destination: /app/artifacts
+      target: production
+
     ports:
-      - "0.0.0.0:5000:5000"
+      - "0.0.0.0:5001:5001"
+
     restart: unless-stopped
+
     environment:
       FLASK_DEBUG: "0"
+
     logging:
       driver: json-file
       options:
