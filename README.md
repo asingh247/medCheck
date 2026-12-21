@@ -90,6 +90,14 @@ The application also exposes a health endpoint at `/health`. Disease pages are
 available under `/disease/<disease_name>`, and their forms submit predictions
 under `/disease/predict/<disease_name>`.
 
+## Running the application via docker
+
+If you have docker in your system, you just have to run the docker compose file. It will create the docker image and create a container.
+use the command, when the terminal is pointing to the root folder, i.e., medCheck
+   ```bash
+   docker compose up --build
+   ```
+
 ## Notes
 
 - The project is for educational and portfolio use, not clinical decision-making.
