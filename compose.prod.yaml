@@ -1,0 +1,20 @@
+services:
+  backend:
+    image: medcheck:v1
+    build:
+      context: .
+      dockerfile: dockerfile
+    volumes:
+      -type: copy
+      source: ./artifacts
+      destination: /app/artifacts
+    ports:
+      - "0.0.0.0:5000:5000"
+    restart: unless-stopped
+    environment:
+      FLASK_DEBUG: "0"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
