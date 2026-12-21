@@ -14,9 +14,9 @@ CMD ["flask", "--app", "flaskr", "run", "--host=0.0.0.0", "--port=5000"]
 # Production stage
 FROM base AS production
 
+RUN python -m pip install --no-cache-dir gunicorn
+
 COPY artifacts/ ./artifacts/
 COPY flaskr/ ./flaskr/
 
-RUN pip install gunicorn
-
-CMD ["gunicorn", "--workers", "1", "--bind", "0.0.0.0:5001", "flaskr:create_app()"]
+CMD ["gunicorn", "--workers", "1", "--bind", "0.0.0.0:5000", "flaskr:create_app()"]
