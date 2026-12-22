@@ -1,11 +1,19 @@
 from pathlib import Path
+
 #constants for the names of the diseases and the models path as well.
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
+
 #getting the base directory, where the flaskr folder will be placed.
 BASE_DIR = Path(__file__).resolve().parent.parent
 ARTIFACTS_DIR = Path.joinpath(BASE_DIR, "artifacts")
 MODELS_DIR = ARTIFACTS_DIR / "models"
 SCALER_DIR = ARTIFACTS_DIR / "scalers"
+
+#adding paths for the logger files.
+LOGS_DIR = Path.joinpath(BASE_DIR, "logs")
+APPLICATION_LOG_FILE = Path.joinpath(LOGS_DIR, "application.log")
+ERROR_LOG_FILE = Path.joinpath(LOGS_DIR, "error.log")
+
 
 class DiseaseIdentifiers:
     ALZHEIMER = "alzheimer"
