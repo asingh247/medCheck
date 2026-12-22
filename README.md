@@ -98,6 +98,27 @@ use the command, when the terminal is pointing to the root folder, i.e., medChec
    docker compose up --build
    ```
 
+## Container image publishing
+
+GitHub Actions fetches the Git LFS model artifacts and builds the production
+image on pushes to `main` or `develop/v2`, including merges. It publishes using
+the automatically provided `GITHUB_TOKEN`:
+
+- `main`: `ghcr.io/asingh247/medcheck:<full-commit-sha>`
+- `develop/v2`: `ghcr.io/asingh247/medcheck:dev-<full-commit-sha>`
+
+The workflow can also be run manually from the Actions tab. Runs on `main` and
+`develop/v2` use the tags above; runs on other branches publish
+`ghcr.io/asingh247/medcheck:debug-<full-commit-sha>-<run-id>`. Rerunning the
+same workflow run reuses its run ID and debug tag. The workflow must exist on
+the selected branch, and only trusted branches should be published because they
+run with package-write access. Clean up debug images periodically. The workflow
+does not publish a `latest` tag.
+
+The repository's Actions settings must allow the workflow to write packages.
+Package visibility and access are configured in GitHub Packages; authenticate
+with GHCR before pulling a private image.
+
 ## Notes
 
 - The project is for educational and portfolio use, not clinical decision-making.
