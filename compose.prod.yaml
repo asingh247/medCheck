@@ -1,0 +1,21 @@
+services:
+  backend-prod:
+    image: medcheck:v1
+    build:
+      context: .
+      dockerfile: dockerfile
+      target: production
+
+    ports:
+      - "0.0.0.0:5001:5000"
+
+    restart: unless-stopped
+
+    environment:
+      FLASK_DEBUG: "0"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
