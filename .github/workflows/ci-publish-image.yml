@@ -41,7 +41,7 @@ jobs:
           images: ghcr.io/${{ github.repository }}
           flavor: latest=false
           tags: |
-            type=raw,value=${{ github.sha }},enable=${{ github.ref == 'refs/heads/main' }}
+            type=raw,value=prod-${{ github.sha }},enable=${{ github.ref == 'refs/heads/main' }}
             type=raw,value=dev-${{ github.sha }},enable=${{ github.ref == 'refs/heads/develop/v2' }}
             type=raw,value=debug-${{ github.sha }}-${{ github.run_id }},enable=${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/') && github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop/v2' }}
 

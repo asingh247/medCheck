@@ -104,7 +104,7 @@ GitHub Actions fetches the Git LFS model artifacts and builds the production
 image on pushes to `main` or `develop/v2`, including merges. It publishes using
 the automatically provided `GITHUB_TOKEN`:
 
-- `main`: `ghcr.io/asingh247/medcheck:<full-commit-sha>`
+- `main`: `ghcr.io/asingh247/medcheck:prod-<full-commit-sha>`
 - `develop/v2`: `ghcr.io/asingh247/medcheck:dev-<full-commit-sha>`
 
 The workflow can also be run manually from the Actions tab. Runs on `main` and
