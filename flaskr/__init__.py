@@ -1,10 +1,14 @@
-﻿
+﻿import logging
+from .logging_config import configure_logging
 from flask import Flask, jsonify, render_template
 
-from .routes import disease_bp
+
+logger = logging.getLogger(__name__)
 
 def create_app():
     """Create the Flask application and register its routes."""
+    configure_logging()
+    logging.info("flask initializing")
     app = Flask(__name__, instance_relative_config=True)
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 
@@ -21,10 +25,13 @@ def create_app():
         return render_template('index.html')
 
     # Register disease pages and prediction routes.
-    app.register_blueprint(disease_bp, url_prefix='/disease')
+    try:
+        from .routes import disease_bp
+        app.register_blueprint(disease_bp, url_prefix='/disease')
+    except Exception:
+        logging.exception("app initialisation failed")
+        raise
+
+    logger.info("app initialisation complete")
     
     return app
-
-if __name__ == '__main__':
-    app = create_app()
-    app.run(debug=False, host='0.0.0.0', port=5000)

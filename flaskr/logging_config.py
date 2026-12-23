@@ -17,7 +17,7 @@ def configure_logging() -> None:
             return
         
         if file_path is not None:
-            handler = logging.FileHandler(file_path)
+            handler = logging.FileHandler(file_path, encoding='utf-8')
         else:
             handler = logging.StreamHandler()
 

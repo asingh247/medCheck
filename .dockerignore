@@ -6,3 +6,4 @@ venv/
 *.pyc
 .env
 flaskr/uploads/
+/logs/
